@@ -1,6 +1,6 @@
 # Revision exercise — a tiny Python web application
 
-This is a bonus practical example based on the concepts in the trainer's Day 03 article, written separately for my learning journey. It is an exercise I can try, not something I have already completed.
+This optional reference exercise is based on the additional Dockerfile instructions in the Day 03 article. The outputs below are expected results.
 
 The app returns a small JSON message showing the lesson name. Flask is the Python web framework that supplies the HTTP application runtime.
 
@@ -19,7 +19,7 @@ Open http://localhost:5000.
 Expected response:
 
 ```json
-{"lesson":"Day03","message":"Hello from Amar's Docker learning journey!"}
+{"lesson":"Day03","message":"Hello from Docker Zero to Hero!"}
 ```
 
 This is a local development server, not a production-ready web deployment. The host binding limits access to the laptop.
@@ -54,4 +54,4 @@ docker rm day03-web
 
 If port 5000 is busy or the container name is already in use, choose another available host port or name.
 
-Build requires internet access for the Python base image and Flask dependencies. These are expected results, and I will verify them on my own Docker Desktop.
+Build requires internet access for the Python base image and Flask dependencies. The commands are intended for local practice.

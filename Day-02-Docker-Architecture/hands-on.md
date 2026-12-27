@@ -1,6 +1,6 @@
 # Day 02 — Practice
 
-I installed Docker Desktop and started practicing commands on my Windows laptop.
+Install and start Docker Desktop before running the following exercises.
 
 Run in PowerShell:
 
@@ -15,7 +15,7 @@ docker ps -a
 
 Hello-world prints a message and exits; the image remains.
 
-## Tomcat example from my notes
+## Tomcat example
 
 ```powershell
 docker pull tomcat:10.1
@@ -47,7 +47,7 @@ Use a different unused host port or container name if these are already taken. R
 
 Expected observations: a stopped container is visible with docker ps -a, a removed container is no longer listed, and an image remains until removed separately.
 
-## Additional practice from the trainer's blog review
+## Optional practice: Nginx and Ubuntu
 
 Search Docker Hub and start a simple Nginx server:
 
@@ -80,4 +80,4 @@ docker rm day02-nginx day02-background
 
 If these container names or port are already used, choose another name or port. Leave downloaded images available for practice.
 
-Add your own observations after practice; these extra exercises are proposed, not claimed as completed.
+The results described in the optional exercises are expected outputs.

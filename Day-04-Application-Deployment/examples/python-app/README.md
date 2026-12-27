@@ -1,8 +1,8 @@
 # Pocket — Python Flask smartphone store
 
-The application source and requirements are recovered from the saved Pocket Python Mobile App project. The Dockerfile follows the successful Day 04 exercise, using an anonymized working directory. This is a fictional, mobile-friendly storefront served over HTTP, not a native mobile app or real shop. Remote example photos require internet access in the browser.
+This Flask application includes its source and requirements. The Dockerfile uses an anonymized working directory. This is a fictional, mobile-friendly storefront served over HTTP, not a native mobile app or real shop. Remote example photos require internet access in the browser.
 
-Follow the [completed Python hands-on guide](../../python-hands-on.md) for the actual commands, evidence and explanations. For a new local-only deployment, from this directory:
+Follow the [Python hands-on guide](../../python-hands-on.md) for the step-by-step commands and screenshots. For a new local-only deployment, from this directory:
 
 ```powershell
 docker build -t mobileimg .

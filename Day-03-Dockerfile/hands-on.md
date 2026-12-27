@@ -1,4 +1,4 @@
-# Day 03 — Build my first Docker image
+# Day 03 — Build a Docker image
 
 ## Step 1 — Create the Dockerfile
 
@@ -6,9 +6,9 @@ Open PowerShell in the example folder, which contains a file named Dockerfile (n
 
 ## Step 2 — Write the contents
 
-See [Dockerfile](example/Dockerfile). It follows my notebook and demonstrates FROM, LABEL, ADD, WORKDIR, COPY, ARG, ENV and RUN.
+See [Dockerfile](example/Dockerfile). It demonstrates FROM, LABEL, ADD, WORKDIR, COPY, ARG, ENV and RUN.
 
-I used a small local text file with ADD instead of an unspecified web URL. MAINTAINER is represented using LABEL. There is no running web application in this example, so EXPOSE is explained in the notes rather than added here.
+The example uses a small local text file with ADD. MAINTAINER is represented using LABEL. There is no running web application in this example, so EXPOSE is explained in the notes rather than added here.
 
 ## Step 3 — Build the image
 
@@ -74,8 +74,8 @@ docker stop cont2
 docker rm cont2
 ```
 
-These are expected outputs; I still need to confirm them through my practice.
+These are expected outputs for the supplied exercise.
 
-## Optional follow-up: web application
+## Optional reference exercise: web application
 
 The first exercise intentionally has no web server. To practise CMD, ENTRYPOINT, USER, EXPOSE and application dependencies together, follow the [separate web example](web-example/README.md). It includes application code, dependencies and its own Dockerfile.

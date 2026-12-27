@@ -1,26 +1,26 @@
 # Day 02 — Interview Questions
 
-The first two questions/prompts came from my trainer. The remaining questions are my own revision prompts based on the same Day 02 topics. See [architecture notes](README.md) and [commands](commands.md).
+The first two questions are course prompts; the remaining questions provide additional revision for the same topics. See [architecture notes](README.md) and [commands](commands.md).
 
 ## 1. Explain Docker architecture (trainer)
 
-Docker has three main parts: the client, the host and the registry. I enter a command in the client; the client asks the daemon on the Docker host to perform it. The daemon manages the images and containers. The registry stores images that can be pulled to the host.
+Docker has three main parts: the client, the host and the registry. The user enters a command in the client; the client asks the daemon on the Docker host to perform it. The daemon manages the images and containers. The registry stores images that can be pulled to the host.
 
 ![Docker architecture](diagrams/docker-architecture.png)
 
 ## 2. Refer all Docker commands (trainer)
 
-Review my [full command reference](commands.md) and [hands-on practice](hands-on.md). It covers verification, image search/pull/list/remove, container creation/list/start/stop/restart/remove, inspection, logs, shell access, filtering and cleanup.
+Review the [full command reference](commands.md) and [hands-on practice](hands-on.md). It covers verification, image search/pull/list/remove, container creation/list/start/stop/restart/remove, inspection, logs, shell access, filtering and cleanup.
 
 Try to explain and demonstrate each using the correct command rather than memorising it.
 
 ## 3. What is the Docker client?
 
-It is the interface through which I send commands like docker pull and docker run to Docker Engine.
+It is the interface through which users send commands like docker pull and docker run to Docker Engine.
 
 ## 4. What is a Docker host?
 
-It is the machine or environment running Docker Engine, for example a VM or a Docker Desktop Linux backend on my Windows laptop.
+It is the machine or environment running Docker Engine, for example a VM or a Docker Desktop Linux backend on Windows.
 
 ## 5. What is the Docker daemon?
 

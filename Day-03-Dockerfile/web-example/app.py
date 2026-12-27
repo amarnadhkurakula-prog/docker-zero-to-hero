@@ -7,7 +7,7 @@ app = Flask(__name__)
 @app.get("/")
 def home():
     return jsonify(
-        message="Hello from Amar's Docker learning journey!",
+        message="Hello from Docker Zero to Hero!",
         lesson=os.getenv("LESSON_NAME", "Day03"),
     )
 

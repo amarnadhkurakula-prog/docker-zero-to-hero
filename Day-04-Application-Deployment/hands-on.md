@@ -1,12 +1,14 @@
-# Day 04 — Hands-on: from source code to running containers
+# Day 04 — Hands-on: Application Deployment
 
-**Setup:** Windows with Docker Desktop running in Linux-container mode. Commands work in PowerShell or CMD. The screenshots come from my successful local practice; redactions only hide personal details.
+Build and run three applications using Docker.
 
-## Lab A — ShopNest with Apache HTTP Server
+**Prerequisites:** Docker Desktop running in Linux-container mode, a terminal, a text editor and a browser. Open the terminal in the relevant application folder before building its image.
+
+## Lab A — Deploy an HTML website using Apache
 
 ### Step 1 — Prepare the application files
 
-Create a folder for the e-commerce frontend and put the HTML, CSS and JavaScript inside it. I used AI-generated frontend code for ShopNest.
+Create a folder for the e-commerce website containing `index.html`, `style.css` and `script.js`. Use the [provided HTML sample](examples/apache-ecommerce/) to reproduce the workflow, or supply your own frontend files.
 
 ```text
 ecommerce-app/
@@ -16,15 +18,7 @@ ecommerce-app/
 └── Dockerfile
 ```
 
-The exact original ShopNest source was not available in the provided materials. The [Apache practice example](examples/apache-ecommerce/) is a smaller original sample for reproducing the deployment workflow. Its screen will look different from my evidence.
-
-### Step 2 — Create Dockerfile
-
-Save the file as `Dockerfile`, not Dockerfile.txt. My original Dockerfile used FROM, LABEL, MAINTAINER, EXPOSE and COPY.
-
-![My original Apache Dockerfile (name redacted)](screenshots/07-apache-dockerfile.png)
-
-The original screenshot uses a legacy MAINTAINER line and an informal LABEL. Here is the corrected runnable equivalent, with explicit label keys and values and targeted asset copying:
+### Step 2 — Write the Dockerfile
 
 ```dockerfile
 FROM httpd
@@ -34,151 +28,114 @@ EXPOSE 80
 COPY index.html style.css script.js /usr/local/apache2/htdocs/
 ```
 
-Apache's document root is already present in the base image. A new WORKDIR is unnecessary here. The image normally starts Apache automatically; no additional CMD is required.
+FROM selects Apache. COPY places the frontend files in Apache's document root. LABEL describes the image and EXPOSE documents port 80.
+
+![Apache Dockerfile used in the deployment demonstration](screenshots/07-apache-dockerfile.png)
+
+The screenshot shows the earlier MAINTAINER syntax; the runnable example above uses LABEL instead and copies only website files.
 
 ### Step 3 — Build the image
-
-Open a terminal inside the project folder (or the included sample folder).
 
 ```powershell
 docker build -t myapp .
 docker images
 ```
 
-The dot selects the current build context. Docker resolves the httpd base image, adds metadata and copies the frontend into the image. The image is tagged `myapp:latest` by default. I observed a successful build earlier; no separate Apache build screenshot was provided.
+The final dot specifies the current folder as the build context.
 
-### Step 4 — Create and run the container
+### Step 4 — Run the container
 
 ```powershell
 docker run -itd --name e-com -p 1234:80 myapp
 docker ps
 ```
 
-This recreates the container naming and port mapping observed in the supplied screenshot. `-i` keeps STDIN open, `-t` allocates a pseudo-terminal, and `-d` runs detached. For this web server, `-d` alone is enough.
+Port 1234 on the host forwards to port 80 in the container. For a local-only deployment, use `-p 127.0.0.1:1234:80` instead.
 
-### Step 5 — Launch in the browser
+### Step 5 — Open the application
 
-Visit **http://localhost:1234**.
+Open **http://localhost:1234** in the browser.
 
-![ShopNest deployed successfully in my browser](screenshots/08-ecommerce-browser.png)
+![ShopNest deployment at localhost:1234](screenshots/08-ecommerce-browser.png)
 
-Host port 1234 forwards requests to port 80 inside the container. The original e-commerce frontend loaded successfully.
+This screenshot is from the deployed ShopNest frontend. The included practice code is a smaller sample and produces a different-looking page.
 
-## Lab B — NovaConnect telecom frontend with Nginx
+## Lab B — Deploy an HTML website using Nginx
 
-### Step 1 — Prepare a separate project folder
+### Step 1 — Prepare the application files
 
-I created a second folder, e-com2, containing the telecom application. Its HTML, CSS and JavaScript are all present in my screenshot.
+Create a separate folder with HTML, CSS and JavaScript files. Use the [NovaConnect frontend](examples/nginx-telecom/).
 
-![My telecom project folder](screenshots/02-telecom-project-files.png)
+![Telecom project files](screenshots/02-telecom-project-files.png)
 
-The [included NovaConnect frontend](examples/nginx-telecom/) comes from the saved NovaConnect v2 project. Its published website imagery uses remote URLs and needs internet access for those assets.
-
-### Step 2 — Write the minimal Dockerfile
-
-My original version had only two instructions:
-
-```dockerfile
-FROM nginx
-COPY . /usr/share/nginx/html
-```
-
-![My original two-instruction Nginx Dockerfile](screenshots/03-nginx-dockerfile.png)
-
-FROM brings Nginx and its startup defaults; COPY places the application files in the web root. The original broad COPY may also publish the Dockerfile or other build-context files, so the included example keeps the same approach but copies only the three frontend files:
+### Step 2 — Write the Dockerfile
 
 ```dockerfile
 FROM nginx
 COPY index.html style.css script.js /usr/share/nginx/html/
 ```
 
-### Step 3 — Build the telecom image
+FROM selects Nginx. COPY places the website files in its default document root.
 
-Open the terminal in the telecom project folder and run:
+![Original two-instruction Nginx Dockerfile](screenshots/03-nginx-dockerfile.png)
+
+The screenshot uses `COPY .`; the example above copies only the site's public files so the Dockerfile and unrelated files are not exposed.
+
+### Step 3 — Build the image
 
 ```powershell
 docker build -t telecom .
 ```
 
-![Actual successful telecom build](screenshots/04-telecom-build.png)
+![Successful telecom image build](screenshots/04-telecom-build.png)
 
-My Docker Desktop build finished successfully in approximately 15 seconds in this run. Docker pulled/resolved Nginx, copied the files and named the result telecom:latest. Timing can differ with network and caching.
+If Docker reports that the build command requires one argument, check whether the final dot is missing.
 
-**Mistake I encountered earlier:** I typed `docker build -t telecom` and Docker reported that the build command requires one argument. The solution was to add the final dot, which specifies the current directory as build context.
-
-### Step 4 — Create and run the telecom container
+### Step 4 — Run the container
 
 ```powershell
 docker run -itd --name telecom -p 1122:80 telecom:latest
 docker ps
 ```
 
-![The telecom container and Apache container both running](screenshots/05-containers-running.png)
+![Apache and Nginx containers running](screenshots/05-containers-running.png)
 
-Observed output (IDs and temporary uptime omitted):
+| Container | Image | Published ports |
+| --- | --- | --- |
+| e-com | myapp | 1234 → 80 |
+| telecom | telecom:latest | 1122 → 80 |
 
-| Container | Image | Status | Published ports |
-| --- | --- | --- | --- |
-| telecom | telecom:latest | Up | 1122 → 80/tcp |
-| e-com | myapp | Up | 1234 → 80/tcp |
+Both containers use port 80 internally, but the host ports are different. For a local-only deployment, use `-p 127.0.0.1:1122:80` instead.
 
 ### Step 5 — Open the application
 
-Visit **http://localhost:1122**.
+Open **http://localhost:1122** in the browser.
 
-![My NovaConnect app served by Nginx](screenshots/06-telecom-browser.png)
+![NovaConnect deployment at localhost:1122](screenshots/06-telecom-browser.png)
 
-I verified the telecom application opened correctly in the browser. Together with Lab A, this demonstrated that two containers can both listen on their own port 80, while the Docker host maps different external ports to them.
+The example uses remote images; browser internet access is needed to load them.
 
-## Lab C — Verify and troubleshoot both containers
+## Lab C — Deploy a Python application
 
-The following are additional verification commands for repeatable practice; their output was not supplied in the screenshots.
+Continue to the [Python hands-on guide](python-hands-on.md) to build and run the Pocket smartphone store using RUN and CMD.
 
-```powershell
-docker images
-docker ps
-docker port e-com
-docker port telecom
-docker logs e-com
-docker logs telecom
-curl.exe -I http://localhost:1234
-curl.exe -I http://localhost:1122
-docker exec e-com ls -l /usr/local/apache2/htdocs/
-docker exec telecom ls -l /usr/share/nginx/html/
-```
+## Troubleshooting and cleanup
 
-Expected: both HTTP requests return a successful response and both directories contain the frontend files.
-
-| Issue | Check or fix |
+| Issue | Solution |
 | --- | --- |
-| Build command requires one argument | Add the build context: `docker build -t telecom .` |
-| Cannot find Dockerfile | Open the terminal in the project directory; confirm filename and extension. |
-| Container name already in use | Check `docker ps -a` and reuse or remove only the intended container. |
-| Port already allocated | Pick an unused host port, e.g. 1123:80. |
-| Default Nginx or Apache page appears | Check COPY source and correct document root; rebuild and recreate the container. |
-| HTML loads without styling | Check CSS/JS path, filenames and case in the container. |
-| Browser doesn't load | Check Docker Desktop, running state, logs and published port. |
+| Build command requires one argument | Include the final dot in `docker build -t telecom .`. |
+| Dockerfile not found | Open the terminal in the project folder and check the filename. |
+| Container name or port already in use | Choose a different name or host port, or remove the intended old container. |
+| Default web server page appears | Check the COPY instruction and document root; rebuild and recreate the container. |
+| Page does not load | Check `docker ps`, the port mapping and `docker logs <container-name>`. |
 
-For local-only testing, a more restrictive equivalent to the original commands is:
-
-```powershell
-docker run -d --name e-com -p 127.0.0.1:1234:80 myapp
-docker run -d --name telecom -p 127.0.0.1:1122:80 telecom:latest
-```
-
-Use these instead of the previous run commands if creating fresh containers, not in addition to them with the same names. The original screenshots use broad host bindings (0.0.0.0 and IPv6); the loopback binding is preferred when access is only needed from this laptop.
-
-### Step 6 — Stop and optionally remove the practice containers
-
-Only after finishing verification:
+After completing Labs A and B, stop and remove the containers if no longer needed:
 
 ```powershell
 docker stop e-com telecom
 docker rm e-com telecom
 ```
 
-Images remain available for reuse. Rebuild the image and recreate its container if the frontend code changes. The container removal and additional checks are suggestions, not claimed completed actions.
+The images remain available for reuse.
 
-## Lab D — Python application
-
-The third lab is complete: [Python hands-on — Pocket](python-hands-on.md). It includes actual project files, Dockerfile, successful build, running container and browser evidence. Image: mobileimg:latest; container: mobile-store; host port: 8082; container port: 5000.
+Return to [Day 04](README.md).

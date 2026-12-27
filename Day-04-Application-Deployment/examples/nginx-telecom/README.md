@@ -1,6 +1,6 @@
 # NovaConnect v2 practice source
 
-HTML, CSS and JavaScript recovered from the previously saved NovaConnect-Telecom-v2 project. The Dockerfile matches the lesson's minimal pattern but copies only public frontend files. From this directory:
+Static HTML, CSS and JavaScript for the NovaConnect telecom website. The Dockerfile copies only public frontend files. From this directory:
 
 ```powershell
 docker build -t telecom .

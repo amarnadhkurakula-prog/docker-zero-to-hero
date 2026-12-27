@@ -1,6 +1,6 @@
 # Apache practice source
 
-This is a small new sample rather than the exact ShopNest code shown in Amar's original screenshot. From this directory:
+This practice storefront is a smaller sample; its interface differs from the ShopNest deployment screenshot. From this directory:
 
 ```powershell
 docker build -t myapp .

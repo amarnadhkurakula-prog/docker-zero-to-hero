@@ -1,8 +1,8 @@
 FROM ubuntu
-LABEL description="This is my first image"
+LABEL description="Dockerfile practice image"
 LABEL maintainer="Amar"
 
-# Local file instead of the unspecified URL in my notebook.
+# Add a local text file.
 ADD add-example.txt /etc/docker-note.txt
 WORKDIR /amar/devops
 COPY . .

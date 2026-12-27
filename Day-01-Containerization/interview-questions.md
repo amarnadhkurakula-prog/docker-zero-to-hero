@@ -1,6 +1,6 @@
 # Day 01 — Interview Questions
 
-These are the ten questions my trainer shared for the first-day reading. Answers are my beginner-friendly revision notes. The Docker command questions also refer to [Day 02 commands](../Day-02-Docker-Architecture/commands.md), because I organized my course notes by the days I watched.
+Review these ten course interview questions. For command-related topics, see [Day 02 commands](../Day-02-Docker-Architecture/commands.md).
 
 ## 1. What is Docker?
 
@@ -8,7 +8,7 @@ Docker is a platform for packaging applications and their dependencies into imag
 
 ## 2. What is containerization?
 
-Containerization is the process of packaging application code, runtime and required dependencies so the application can run consistently in a compatible environment. For example, package my Python code with Python and the libraries it needs.
+Containerization is the process of packaging application code, runtime and required dependencies so the application can run consistently in a compatible environment. For example, package Python code with Python and the libraries it needs.
 
 ## 3. What is the difference between a VM and a container?
 
@@ -40,7 +40,7 @@ docker run -d --name myweb -p 127.0.0.1:1234:80 nginx
 
 This creates and starts an Nginx container in the background. It maps host port 1234 to container port 80. Open http://localhost:1234. If the port or container name is in use, choose another one.
 
-If we only want to create the container without starting it, the separate command is `docker create nginx`.
+To create the container without starting it, the separate command is `docker create nginx`.
 
 ## 8. What is the command to pull images?
 
