@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NovaConnect demo telecom portal">
+<title>NovaConnect — Connected to more.</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="brand-icon">✳</span>nova<span>connect.</span></a>
+    <button class="menu icon-btn" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav-links"><a href="#plans">Mobile plans</a><a href="#fiber">Home internet</a><a href="#coverage">Coverage</a><a href="#support">Support</a></nav>
+    <div class="nav-actions"><button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">☾</button><button class="button outline" data-action="account">My account</button></div>
+  </div>
+</header>
+<main id="home">
+<div class="container">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow"><i></i> CONNECTED TO MORE</span>
+      <h1>More life.<br> <em>Less limits.</em></h1>
+      <p>Find the mobile, 5G and home internet plans that fit the way you live.</p>
+      <div class="hero-actions"><a class="button primary" href="#plans">Explore plans</a><button class="button glass" data-action="recharge">Quick recharge</button></div>
+      <div class="hero-meta"><span>✓ Flexible plans</span><span>✓ Simple pricing</span></div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1651495710765-1d43875a1e5c?auto=format&fit=crop&w=1200&q=85" alt="Woman using her phone outdoors" fetchpriority="high">
+      <div class="signal"><span class="signal-icon">▂ ▄ ▆ █</span><div><strong>5G ready</strong><small>Made for your world</small></div></div>
+    </div>
+  </section>
+  <section class="quick" aria-label="Quick services">
+    <button data-action="recharge"><span class="service-icon">↯</span><strong>Recharge</strong><small>Top up your number</small></button>
+    <button data-action="bill"><span class="service-icon blue">₹</span><strong>Pay bill</strong><small>View demo balance</small></button>
+    <button data-action="account"><span class="service-icon violet">◔</span><strong>Data usage</strong><small>Track your allowance</small></button>
+    <button data-action="sim"><span class="service-icon orange">▣</span><strong>Get a SIM</strong><small>Request a new number</small></button>
+    <a href="#coverage"><span class="service-icon green">⌖</span><strong>Check coverage</strong><small>Explore service areas</small></a>
+  </section>
+  <section id="plans" class="section">
+    <div class="section-head"><div><span class="kicker">MOBILE PLANS</span><h2>Your life. Your plan.</h2><p>Choose a pack, compare benefits and recharge in seconds.</p></div><button class="button outline" id="compare-open" disabled>Compare plans (<span id="compare-count">0</span>)</button></div>
+    <div class="plan-controls">
+      <div class="segmented" aria-label="Plan type"><button class="active" data-type="prepaid" aria-pressed="true">Prepaid</button><button data-type="postpaid" aria-pressed="false">Postpaid</button><button data-type="addon" aria-pressed="false">Data add-ons</button></div>
+      <label class="sort">Sort by <select id="sort"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+    </div>
+    <div class="plan-grid" id="plan-grid"></div>
+  </section>
+  <section class="fiber section" id="fiber">
+    <div class="fiber-photo"><img src="https://images.unsplash.com/photo-1664575196412-ed801e8333a1?auto=format&fit=crop&w=1200&q=80" alt="Laptop on a bright home workspace" loading="lazy"></div>
+    <div class="fiber-content"><span class="kicker">NOVA HOME FIBER</span><h2>Make home<br>your happy place.</h2><p>From work calls to movie nights, explore high-speed home internet.</p><div class="speed-options" id="speed-options"><button class="active" data-speed="100">100 Mbps</button><button data-speed="300">300 Mbps</button><button data-speed="1000">1 Gbps</button></div><div class="fiber-price"><strong id="fiber-price">₹499</strong><span> / month</span></div><button class="button primary" id="fiber-book">Request connection</button></div>
+  </section>
+  <section class="section account-preview">
+    <div><span class="kicker">YOUR NOVA</span><h2>Stay in control.</h2><p>Check your remaining data and recent activity in the demo account dashboard.</p><button class="button outline" data-action="account">Open demo account</button></div>
+    <div class="usage-card"><div class="usage-head"><div><b>Daily data</b><small>Sample mobile account</small></div><span class="pill">Active</span></div><div class="usage-body"><div class="ring"><div><strong>1.2</strong><small>GB left</small></div></div><div><strong>2 GB / day</strong><p>0.8 GB used today</p><div class="mini-bar"><i></i></div><small>Resets at midnight</small></div></div></div>
+  </section>
+  <section class="section coverage" id="coverage"><div><span class="kicker">NETWORK COVERAGE</span><h2>See what's available<br>in your area.</h2><p>Enter a six-digit PIN code to test the illustrative coverage checker.</p></div><form id="coverage-form"><label for="pin">Enter PIN code</label><div class="input-group"><input id="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="e.g. 500081" required><button class="button primary">Check area</button></div><p id="coverage-result" aria-live="polite">Demo results only, not actual network availability.</p></form></section>
+  <section class="section support" id="support"><div><span class="kicker">WE'RE HERE TO HELP</span><h2>Questions? Answered.</h2><p>Find answers or open our interactive demo assistant.</p><button class="button outline" id="open-chat">Chat with us</button></div><div class="faq"><details><summary>How do I recharge a number?</summary><p>Choose a prepaid pack, enter a 10-digit mobile number and confirm the demo recharge. No money is charged.</p></details><details><summary>Can I compare different plans?</summary><p>Select the compare boxes on up to three plan cards, then choose Compare plans.</p></details><details><summary>What is included with a fiber plan?</summary><p>Choose a speed to view the corresponding sample monthly price, then request a demo connection.</p></details><details><summary>Is NovaConnect a real provider?</summary><p>No. This is a fictional frontend project for learning HTML, CSS, JavaScript and Docker.</p></details></div></section>
+</div>
+</main>
+<footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-icon">✳</span>nova<span>connect.</span></a><p>Fictional telecom demo. No real transactions.</p><a href="#support">Help & support</a></div></footer>
+<button id="chat-toggle" class="chat-fab" aria-label="Open support chat">☏</button>
+<aside id="chat" class="chat" hidden><div class="chat-head"><b>Nova assistant</b><button class="icon-btn" id="chat-close" aria-label="Close chat">×</button></div><div id="messages" class="messages" aria-live="polite"><p class="bot">Hello! How can I help you today? Choose a topic or type a question.</p></div><div class="chat-topics"><button data-topic="recharge">Recharge</button><button data-topic="data">Data</button><button data-topic="fiber">Fiber</button></div><form id="chat-form"><input id="chat-input" placeholder="Type a message" required aria-label="Chat message"><button class="button primary">Send</button></form></aside>
+<dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" id="modal-close" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

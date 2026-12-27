@@ -43,4 +43,14 @@ The seven diagram image files are unchanged. Relative Markdown links are intende
 
 The reference material is credited in the day notes and blog drafts. These explanations are not copied trainer articles, and the example company architectures are hypothetical learning examples.
 
-Next: Day 04, after I watch the next video.
+## Day 04 — Application deployment (added)
+
+- New Day-04-Application-Deployment directory, including notes, hands-on, commands, and interview revision.
+- Three new concept diagrams and thirteen original redacted notebook/screenshots across all three deployments.
+- Added Apache ShopNest lab, using a clearly marked smaller reproduction sample; original ShopNest frontend source is unavailable.
+- Added Nginx NovaConnect lab with source recovered from the previously saved v2 project.
+- Confirmed actual browser evidence for both websites and Docker ps evidence for both containers; telecom build screenshot demonstrates successful completion.
+- Completed Python Flask Pocket lab with five actual screenshots, recovered Pocket source, and observed image build and container startup. The image was mobileimg:latest; the application loaded on localhost:8082.
+- Added Day 04 blog draft and updated the repository index.
+
+Earlier Days 01–03 files are retained. The Apache and Nginx Dockerfiles in the examples explicitly copy only frontend assets and Apache uses modern LABEL metadata. The notes preserve the actual original instructions as evidence and distinguish recommended changes.
