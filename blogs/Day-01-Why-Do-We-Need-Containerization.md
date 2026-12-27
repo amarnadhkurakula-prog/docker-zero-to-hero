@@ -44,8 +44,16 @@ VMs have separate guest kernels, which generally gives them a stronger isolation
 
 ![VMs versus containers](../Day-01-Containerization/diagrams/containers-vs-vms.png)
 
+## What makes Docker useful to me?
+
+Docker is a tool for turning this packaging idea into something practical. Instead of preparing Python and its libraries from scratch in every environment, a compatible Docker image can be reused. Containers generally consume fewer resources and start more quickly than complete VMs, and I can create multiple instances from the same image if the application needs them.
+
+I also came across the names Podman, LXC and LXD in the reference article. For now, Docker is the one I'm focusing on.
+
 That is what I understood from my first day. I don't want to just remember what Docker means. I want to understand why it is needed first.
 
 Next day: Docker architecture.
 
-Learning reference: Frontline Media Docker course; my personal notes and diagrams, clarified for accuracy.
+If you want to revise, my [Day 01 interview questions](../Day-01-Containerization/interview-questions.md) include the trainer's first reading questions.
+
+Learning reference: Frontline Media Docker course and [Shaik Mustafa's Docker Introduction & Architecture](https://docker77.hashnode.dev/docker-introduction-architecture). Diagrams and examples are based on my own notes.

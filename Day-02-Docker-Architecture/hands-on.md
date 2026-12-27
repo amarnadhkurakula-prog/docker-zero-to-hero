@@ -5,6 +5,8 @@ I installed Docker Desktop and started practicing commands on my Windows laptop.
 Run in PowerShell:
 
 ```powershell
+docker --version
+docker info
 docker run hello-world
 docker images
 docker ps
@@ -45,4 +47,37 @@ Use a different unused host port or container name if these are already taken. R
 
 Expected observations: a stopped container is visible with docker ps -a, a removed container is no longer listed, and an image remains until removed separately.
 
-Add your own observations after practice.
+## Additional practice from the trainer's blog review
+
+Search Docker Hub and start a simple Nginx server:
+
+```powershell
+docker search nginx
+docker pull nginx
+docker run -d --name day02-nginx -p 127.0.0.1:1234:80 nginx
+docker ps
+docker logs day02-nginx
+```
+
+Open http://localhost:1234. A welcome page is the expected result if the port is available.
+
+Now explore a Linux shell separately:
+
+```powershell
+docker run -itd --name day02-background ubuntu bash
+docker exec -it day02-background bash
+```
+
+Inside the shell, type cat /etc/os-release and exit. This exits the additional shell, not the original background shell.
+
+To try attach, use docker attach day02-background from PowerShell, then Ctrl+P followed by Ctrl+Q to detach from its interactive Bash session. Avoid Ctrl+C if you want to preserve the original process.
+
+```powershell
+docker stop day02-nginx day02-background
+docker ps -a --filter status=exited
+docker rm day02-nginx day02-background
+```
+
+If these container names or port are already used, choose another name or port. Leave downloaded images available for practice.
+
+Add your own observations after practice; these extra exercises are proposed, not claimed as completed.

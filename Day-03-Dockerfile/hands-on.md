@@ -75,3 +75,7 @@ docker rm cont2
 ```
 
 These are expected outputs; I still need to confirm them through my practice.
+
+## Optional follow-up: web application
+
+The first exercise intentionally has no web server. To practise CMD, ENTRYPOINT, USER, EXPOSE and application dependencies together, follow the [separate web example](web-example/README.md). It includes application code, dependencies and its own Dockerfile.

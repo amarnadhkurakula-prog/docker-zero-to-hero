@@ -63,8 +63,27 @@ A monolith is defined by how the application is deployed, not by the number of s
 
 VM and container security also depend on configuration. There is no fixed minimum RAM requirement for all VMs.
 
+## 6. Why Docker helps
+
+Docker is the platform I'm using to turn a packaged application into reusable images and containers.
+
+| Benefit | My understanding |
+| --- | --- |
+| Consistency | Use the same image in compatible development and test environments, rather than reinstalling the dependencies separately. |
+| Resource efficiency | Containers use a shared kernel instead of a separate guest kernel for every application. |
+| Faster startup | A container usually starts faster than booting a complete VM, although application startup time still depends on the app. |
+| Scaling | If several instances are needed, the same image can be used to create more containers; actual scaling needs adequate resources and configuration. |
+
+An image is a read-only template; a container is an isolated instance with its own writable layer. Multiple containers can use the same image.
+
+A few names I encountered while reviewing the trainer's article: Docker, Podman, LXC and LXD. These are related container technologies with different purposes. I am focusing on Docker for this course, not comparing these tools in depth.
+
 ## What I understood
 
 VMs provide virtual computers. Containerization packages applications so they can run consistently with their dependencies in compatible environments.
 
+Revision: [key takeaways](key-takeaways.md) · [trainer's interview questions](interview-questions.md).
+
 Next: [Day 02 — Docker architecture](../Day-02-Docker-Architecture/).
+
+Reading reference for the review additions: [Shaik Mustafa — Docker Introduction & Architecture](https://docker77.hashnode.dev/docker-introduction-architecture).
