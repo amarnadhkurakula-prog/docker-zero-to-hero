@@ -1,58 +1,25 @@
-﻿# Docker Zero to Hero
+# Docker Zero to Hero
 
-### Learning from scratch, one container at a time.
+Learning Docker from scratch — one day at a time.
 
-Hi, I am Amar!
+Hi, I'm Amar. This repository contains my personal notes, diagrams and practical exercises from the Docker course I'm following. I want to understand the basics well enough to explain them to another beginner.
 
-This repository documents my journey of learning Docker from
-the fundamentals through hands-on projects.
+Each day follows what I actually covered in the course. I will add more days as I learn them, rather than listing topics I haven't studied.
 
-My goal is to understand every concept practically and explain
-it in a way that someone with no Docker experience can follow.
+## My learning journey
 
-## Learning approach
+| Day | What I learned | Notes | Blog |
+| --- | --- | --- | --- |
+| 01 | Containerization, VMs, monolithic and microservices architecture | [Day 01](Day-01-Containerization/) | [Why do we need containerization?](blogs/Day-01-Why-Do-We-Need-Containerization.md) |
+| 02 | Docker architecture, images and basic commands | [Day 02](Day-02-Docker-Architecture/) | [Understanding Docker architecture](blogs/Day-02-Understanding-Docker-Architecture.md) |
+| 03 | Dockerfile instructions and building an image | [Day 03](Day-03-Dockerfile/) | [My first Dockerfile](blogs/Day-03-My-First-Dockerfile.md) |
 
-Learn -> Understand -> Practice -> Document -> Publish
+## How I learn
 
-## Learning roadmap
+Watch the video → write my notes → draw the concept → practice → share what I understood.
 
-| Day | Topic | Status |
-| --- | --- | --- |
-| 01 | [Containerization](Day-01-Containerization/) | Available |
-| 02 | [Docker Architecture](Day-02-Docker-Architecture/) | Planned |
-| 03 | [Images and Containers](Day-03-Images-and-Containers/) | Planned |
-| 04 | [Dockerfile](Day-04-Dockerfile/) | Planned |
-| 05 | [Dockerfile Instructions](Day-05-Dockerfile-Instructions/) | Planned |
-| 06 | [Docker Networking](Day-06-Docker-Networking/) | Planned |
-| 07 | [Docker Volumes](Day-07-Docker-Volumes/) | Planned |
-| 08 | [Docker Compose](Day-08-Docker-Compose/) | Planned |
-| 09 | [Docker Registry](Day-09-Docker-Registry/) | Planned |
-| 10 | [Troubleshooting](Day-10-Troubleshooting/) | Planned |
-| 11 | [Best Practices](Day-11-Best-Practices/) | Planned |
-| 12 | [Final Project](Day-12-Final-Project/) | Planned |
+My practice environment: Windows, Docker Desktop, WSL 2 and PowerShell.
 
-## Blog series
+Course reference: Frontline Media Docker course. These are my own learning explanations and examples, with diagrams redrawn from my notebook and minor technical corrections. They are not official course materials.
 
-- [Day 01: Why Do We Need Docker?](blogs/Day-01-Why-Do-We-Need-Docker.md)
-
-## My learning environment
-
-- Windows
-- WSL 2
-- Docker Desktop
-- PowerShell
-- GitHub
-
-## Learning resources
-
-- Frontline Media Docker course (learning reference)
-- [Docker Documentation](https://docs.docker.com/)
-
-These are my personal learning notes, practical examples and
-explanations. They are not official course materials.
-
-## Author
-
-Amar
-
-Learning in public and sharing knowledge with fellow beginners.
+The blogs are drafts based on my notes. Any exercise result described as an expectation still needs to be verified by me.
